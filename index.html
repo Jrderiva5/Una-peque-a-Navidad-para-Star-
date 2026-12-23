@@ -9,14 +9,14 @@
 :root{--gold:#e8c58b;--cream:#f7ead5;--wine:#541e20;--dark:#160e0d}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at top,#42271d,#160e0d 70%);color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+body{margin:0;background:radial-gradient(ellipse at top,#42271d,#160e0d 70%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
 button{font:inherit;cursor:pointer}
-.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 14px 40px;gap:18px}
-.poster{width:min(1100px,100%);border:1px solid #b98b4d;box-shadow:0 18px 70px #000b,0 0 35px #c18a3c33;display:block;height:auto}
-.enter{border:1px solid #e6c58e;background:linear-gradient(#78352b,#421b1a);color:#ffedcf;padding:14px 30px;letter-spacing:.04em;box-shadow:0 5px 18px #0008;transition:.25s}
-.enter:hover{transform:translateY(-3px);filter:brightness(1.15)}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 14px 40px;gap:18px;position:relative;isolation:isolate}
+.poster{width:min(1100px,100%);border:1px solid #b98b4d;box-shadow:0 18px 70px #000b,0 0 35px #c18a3c55;display:block;height:auto;animation:posterGlow 5s ease-in-out infinite}
+.enter,.open-book{border:1px solid #e6c58e;background:linear-gradient(#78352b,#421b1a);color:#ffedcf;padding:14px 30px;letter-spacing:.04em;box-shadow:0 5px 18px #0008;transition:.25s}
+.enter:hover,.open-book:hover{transform:translateY(-3px);filter:brightness(1.15)}
 .hint{color:#d7bd96;font-style:italic;text-align:center;margin:0}
-#inside{display:none;max-width:850px;margin:0 auto;padding:50px 20px 90px;text-align:center;animation:fade .9s ease}
+#inside{display:none;max-width:850px;margin:0 auto;padding:50px 20px 90px;text-align:center;animation:fade .9s ease;position:relative}
 .kicker{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem}
 h1,h2{font-weight:normal;color:var(--gold)}h1{font-size:clamp(2rem,5vw,3.2rem);margin:.5em 0}h2{font-size:clamp(1.6rem,4vw,2.2rem)}
 .intro{color:#e3d0b5;line-height:1.8;max-width:620px;margin:0 auto 28px}
@@ -28,19 +28,28 @@ h1,h2{font-weight:normal;color:var(--gold)}h1{font-size:clamp(2rem,5vw,3.2rem);m
 .cover span{font-size:.85rem;margin-top:12px}
 .letter{background:linear-gradient(90deg,#e7d2a9,#f6e9cc);font-size:1rem}
 .letter .star{font-size:1.5rem;color:#a47739}
-.open-book{border:1px solid #e8c58b;background:#54201f;color:#ffebcb;padding:13px 24px;margin-top:10px;transition:.2s}
-.open-book:hover{background:#78352b;transform:translateY(-2px)}
 #message{display:none;max-width:590px;margin:30px auto 0;padding:30px 25px;background:#f1dfbd;color:#513425;border:5px double #b88b50;box-shadow:0 12px 35px #0008;line-height:1.9;animation:fade .8s ease}
 #message h2{color:#875536;margin-top:0}
 .signature{font-style:italic;color:#895b36;margin-top:20px}
 footer{padding:25px;text-align:center;color:#ad9270;font-size:.75rem;letter-spacing:.15em}
-.snow{position:fixed;top:-12px;color:#fff5df;pointer-events:none;z-index:10;animation:fall linear forwards;text-shadow:0 0 8px #fff}
-@keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.15}}
+.music-toggle{position:fixed;right:18px;top:18px;z-index:30;border:1px solid #d7b477;background:rgba(48,25,21,.92);color:#ffe8bd;border-radius:999px;padding:11px 16px;box-shadow:0 4px 18px #0008;backdrop-filter:blur(6px);transition:.2s}
+.music-toggle:hover{transform:scale(1.05);background:#68382b}
+.music-toggle .music-icon{display:inline-block;margin-right:7px}
+.snow{position:fixed;top:-24px;color:#fff8e9;pointer-events:none;z-index:20;text-shadow:0 0 9px #fff;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(240deg);opacity:.12}}
+.sparkle{position:fixed;pointer-events:none;z-index:3;color:#f8d995;text-shadow:0 0 10px #ffe7a3;animation:twinkle var(--duration) ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.65)}to{opacity:1;transform:scale(1.25)}}
 @keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:520px){.hero{padding:12px 8px 28px}.book{min-height:320px}.page{padding:17px 10px;font-size:.9rem}.cover strong{font-size:1.2rem}#message{padding:24px 17px}}
+@keyframes posterGlow{0%,100%{box-shadow:0 18px 70px #000b,0 0 25px #c18a3c33}50%{box-shadow:0 18px 70px #000b,0 0 42px #e4b86c77}}
+@media(max-width:520px){.hero{padding:68px 8px 28px}.music-toggle{top:10px;right:10px;font-size:.82rem;padding:9px 12px}.book{min-height:320px}.page{padding:17px 10px;font-size:.9rem}.cover strong{font-size:1.2rem}#message{padding:24px 17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" onclick="toggleMusic()">
+  <span class="music-icon" id="musicIcon">♫</span><span id="musicLabel">Activar música</span>
+</button>
+
 <section class="hero" id="welcome">
   <img class="poster" src="libreria-navidad.png" alt="Crowley y Aziraphale en una librería decorada para Navidad, con una dedicatoria para Star">
   <button class="enter" onclick="enterLibrary()">Entrar a la librería ✦</button>
@@ -69,32 +78,128 @@ footer{padding:25px;text-align:center;color:#ad9270;font-size:.75rem;letter-spac
   </section>
   <footer>A LITTLE CHRISTMAS MIRACLE · 2026</footer>
 </main>
+
 <script>
+let audioContext = null;
+let musicTimer = null;
+let musicPlaying = false;
+let noteIndex = 0;
+
+// Melodía ambiental original, creada con Web Audio (no requiere descargar canciones).
+const melody = [261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23,
+                261.63,329.63,392.00,523.25,440.00,392.00,349.23,329.63];
+
+function playNote(freq, startTime, duration, volume, type) {
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  const filter = audioContext.createBiquadFilter();
+  osc.type = type || "sine";
+  osc.frequency.setValueAtTime(freq, startTime);
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(1500, startTime);
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.linearRampToValueAtTime(volume, startTime + 0.18);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+  osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+  osc.start(startTime); osc.stop(startTime + duration + 0.05);
+}
+
+function musicStep() {
+  if (!musicPlaying || !audioContext) return;
+  const now = audioContext.currentTime;
+  const freq = melody[noteIndex % melody.length];
+  playNote(freq, now, 2.3, 0.045, "sine");
+  playNote(freq / 2, now, 2.8, 0.025, "triangle");
+  if (noteIndex % 4 === 0) playNote(freq * 2, now + .12, 1.4, 0.012, "sine");
+  noteIndex++;
+}
+
+async function toggleMusic() {
+  const button = document.getElementById("musicToggle");
+  if (!musicPlaying) {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        document.getElementById("musicLabel").textContent = "Audio no disponible";
+        return;
+      }
+      if (!audioContext) audioContext = new AudioCtx();
+      if (audioContext.state === "suspended") await audioContext.resume();
+      musicPlaying = true;
+      musicStep();
+      musicTimer = setInterval(musicStep, 1450);
+      document.getElementById("musicIcon").textContent = "♫";
+      document.getElementById("musicLabel").textContent = "Pausar música";
+      button.setAttribute("aria-pressed", "true");
+    } catch (error) {
+      document.getElementById("musicLabel").textContent = "Activa el audio del navegador";
+    }
+  } else {
+    musicPlaying = false;
+    clearInterval(musicTimer);
+    if (audioContext) await audioContext.suspend();
+    document.getElementById("musicIcon").textContent = "♫";
+    document.getElementById("musicLabel").textContent = "Activar música";
+    button.setAttribute("aria-pressed", "false");
+  }
+}
+
 function enterLibrary(){
   document.getElementById('welcome').style.display='none';
   document.getElementById('inside').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
-  snow(28);
 }
+
 function openLetter(){
   const message=document.getElementById('message');
   message.style.display='block';
   document.getElementById('openBook').textContent='El libro está abierto ✦';
   document.getElementById('openBook').disabled=true;
   message.scrollIntoView({behavior:'smooth',block:'center'});
-  snow(35);
+  sparkleBurst(24);
 }
-function snow(amount){
-  for(let i=0;i<amount;i++){
-    const flake=document.createElement('span');
-    flake.className='snow';flake.textContent=Math.random()>.45?'❄':'✦';
-    flake.style.left=Math.random()*100+'vw';
-    flake.style.fontSize=(9+Math.random()*13)+'px';
-    flake.style.opacity=.35+Math.random()*.6;
-    flake.style.animationDuration=(5+Math.random()*7)+'s';
-    flake.style.animationDelay=(Math.random()*2)+'s';
-    document.body.appendChild(flake);
-    setTimeout(()=>flake.remove(),15000);
+
+function makeSnowflake(){
+  const flake=document.createElement('span');
+  flake.className='snow';
+  flake.textContent=Math.random()>.35?'❄':'✧';
+  flake.style.left=Math.random()*100+'vw';
+  flake.style.fontSize=(8+Math.random()*13)+'px';
+  flake.style.opacity=.3+Math.random()*.65;
+  flake.style.setProperty('--drift',(Math.random()*100-50)+'px');
+  flake.style.animationDuration=(8+Math.random()*9)+'s';
+  document.body.appendChild(flake);
+  setTimeout(()=>flake.remove(),18000);
+}
+setInterval(makeSnowflake, 420);
+for(let i=0;i<18;i++) setTimeout(makeSnowflake, i*180);
+
+function addSparkles(){
+  for(let i=0;i<22;i++){
+    const s=document.createElement('span');
+    s.className='sparkle';
+    s.textContent=Math.random()>.5?'✦':'·';
+    s.style.left=(3+Math.random()*94)+'vw';
+    s.style.top=(5+Math.random()*88)+'vh';
+    s.style.fontSize=(9+Math.random()*12)+'px';
+    s.style.setProperty('--duration',(1.5+Math.random()*3)+'s');
+    s.style.animationDelay=(Math.random()*3)+'s';
+    document.body.appendChild(s);
+  }
+}
+addSparkles();
+
+function sparkleBurst(count){
+  for(let i=0;i<count;i++){
+    const s=document.createElement('span');
+    s.className='snow';s.textContent='✦';
+    s.style.left=(35+Math.random()*30)+'vw';
+    s.style.top=(45+Math.random()*15)+'vh';
+    s.style.fontSize=(12+Math.random()*14)+'px';
+    s.style.setProperty('--drift',(Math.random()*180-90)+'px');
+    s.style.animationDuration=(2+Math.random()*2)+'s';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),5000);
   }
 }
 </script>
