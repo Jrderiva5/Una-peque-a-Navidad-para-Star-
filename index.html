@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una pequeña Navidad para Star</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #171211;
+  color: #f4e6cf;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* PANTALLA DE ENTRADA */
+
+#entrada {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  background:
+    radial-gradient(ellipse at center, #543b2b 0%, #251a18 48%, #100d0d 100%);
+}
+
+.puerta {
+  max-width: 440px;
+  width: 100%;
+  padding: 45px 25px;
+  border: 1px solid #a9814c;
+  background: rgba(25, 17, 15, .75);
+  box-shadow: 0 0 65px #a77b3633;
+}
+
+.puerta h1 {
+  color: #e9c88f;
+  font-size: clamp(30px, 7vw, 43px);
+  font-weight: normal;
+  margin: 18px 0;
+}
+
+.puerta p {
+  color: #d7c5ac;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.boton {
+  background: #a77b43;
+  border: 1px solid #e2c18d;
+  color: #fff5e4;
+  padding: 13px 25px;
+  font-size: 16px;
+  transition: .3s;
+}
+
+.boton:hover {
+  background: #c49a5d;
+  transform: translateY(-2px);
+}
+
+/* LIBRERÍA */
+
+#libreria {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 18px 70px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #65432e 0%, transparent 60%),
+    linear-gradient(135deg, #251815, #120f10 75%);
+  position: relative;
+}
+
+.decoracion {
+  color: #d6b477;
+  letter-spacing: 9px;
+  font-size: 20px;
+  margin: 12px 0;
+}
+
+.encabezado {
+  padding: 20px 10px;
+}
+
+.encabezado h1 {
+  color: #e9c994;
+  font-weight: normal;
+  font-size: clamp(29px, 6vw, 48px);
+}
+
+.encabezado p {
+  margin-top: 12px;
+  color: #d8c5aa;
+  font-style: italic;
+}
+
+/* ESTANTERÍAS */
+
+.escenario {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 25px;
+  border: 9px solid #543421;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #352018 0px,
+      #352018 95px,
+      #a17446 96px,
+      #a17446 103px
+    );
+  box-shadow: 0 0 40px #0009;
+  position: relative;
+}
+
+.libros {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 7px;
+  height: 95px;
+  padding: 0 5px 7px;
+}
+
+.libro {
+  width: 24px;
+  height: 68px;
+  border-radius: 3px 3px 0 0;
+  background: #a34f3d;
+  border: 1px solid #d0a36d66;
+  box-shadow: inset 3px 0 #ffffff19;
+}
+
+.libro:nth-child(3n) {
+  height: 80px;
+  background: #53664c;
+}
+.libro:nth-child(3n+1) {
+  height: 59px;
+  background: #b18a51;
+}
+.libro:nth-child(4n) {
+  height: 73px;
+  background: #444b63;
+}
+.libro:nth-child(5n) {
+  background: #753d38;
+}
+
+/* PERSONAJES */
+
+.personajes {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 35px 5px 10px;
+}
+
+.personaje {
+  width: 180px;
+  min-height: 225px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+}
+
+.cabeza {
+  width: 75px;
+  height: 88px;
+  border-radius: 45% 45% 43% 43%;
+  position: relative;
+  background: #f0c9a6;
+  border: 2px solid #3c2923;
+  box-shadow: 0 0 20px #eac58c22;
+}
+
+.cabello {
+  position: absolute;
+  width: 85px;
+  height: 43px;
+  left: -7px;
+  top: -12px;
+  border-radius: 55% 55% 25% 25%;
+}
+
+.aziraphale .cabello {
+  background: #e6d1a2;
+  box-shadow:
+    -7px 7px 0 -1px #e6d1a2,
+    7px 6px 0 -1px #e6d1a2;
+}
+
+.crowley .cabello {
+  background: #b34b31;
+  transform: rotate(-9deg);
+  border-radius: 60% 20% 30% 20%;
+}
+
+.ojos {
+  position: absolute;
+  top: 40px;
+  left: 14px;
+  width: 43px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ojos span {
+  width: 7px;
+  height: 5px;
+  background: #34231e;
+  border-radius: 50%;
+}
+
+.crowley .ojos span {
+  background: #b72c20;
+  width: 9px;
+  height: 7px;
+}
+
+.boca {
+  position: absolute;
+  bottom: 17px;
+  left: 30px;
+  width: 14px;
+  height: 6px;
+  border-bottom: 2px solid #9c5148;
+  border-radius: 50%;
+}
+
+.cuerpo {
+  width: 115px;
+  height: 105px;
+  margin-top: -2px;
+  border-radius: 35px 35px 5px 5px;
+  position: relative;
+  box-shadow: 0 0 20px #0006;
+}
+
+.aziraphale .cuerpo {
+  background: linear-gradient(90deg, #b7a17b, #eee0bd, #b7a17b);
+}
+
+.crowley .cuerpo {
+  background: linear-gradient(90deg, #171516, #393033, #171516);
+}
+
+.cuerpo:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  border-left: 2px solid #ffffff33;
+}
+
+.personaje strong {
+  color: #e8c995;
+  font-weight: normal;
+  margin-top: 12px;
+  letter-spacing: 1px;
+}
+
+.personaje small {
+  color: #cbb89d;
+  margin-top: 5px;
+  font-style: italic;
+}
+
+/* MESA Y LIBRO */
+
+.mesa {
+  max-width: 570px;
+  margin: 30px auto;
+  padding: 25px;
+  background: linear-gradient(#754b31, #39251c);
+  border: 3px solid #a4774d;
+  box-shadow: 0 12px 25px #0008;
+}
+
+.mesa h2 {
+  color: #e8c995;
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+
+.mesa p {
+  color: #d9c4a6;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.libro-interactivo {
+  width: 190px;
+  height: 125px;
+  margin: 15px auto;
+  background: #783d34;
+  border: 4px solid #c59b5d;
+  border-radius: 5px 12px 12px 5px;
+  box-shadow: 8px 9px 12px #0008;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f4d9a6;
+  font-size: 17px;
+  transition: .5s;
+}
+
+.libro-interactivo:hover {
+  transform: rotate(-3deg) scale(1.05);
+}
+
+#dedicatoria {
+  display: none;
+  max-width: 530px;
+  margin: 30px auto;
+  padding: 30px 22px;
+  background: #f0dfbd;
+  color: #4b3023;
+  border: 5px double #b28a50;
+  box-shadow: 0 0 35px #eacb8433;
+  animation: aparecer 1s ease;
+}
+
+#dedicatoria h2 {
+  font-size: 29px;
+  color: #875536;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+#dedicatoria p {
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+.firma {
+  margin-top: 23px;
+  font-style: italic;
+  color: #895b36;
+}
+
+.pie {
+  margin-top: 45px;
+  color: #b49a7b;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ESTRELLAS */
+
+.estrella {
+  position: fixed;
+  color: #e8c47c;
+  pointer-events: none;
+  z-index: 5;
+  animation: flotar 5s linear forwards;
+}
+
+@keyframes flotar {
+  from { transform: translateY(0) rotate(0); opacity: 0; }
+  20% { opacity: .8; }
+  to { transform: translateY(-110px) rotate(180deg); opacity: 0; }
+}
+
+@media(max-width:500px) {
+  .escenario { padding: 12px 5px; }
+  .personajes { gap: 5px; }
+  .personaje { width: 145px; }
+  .cuerpo { width: 95px; }
+  .libros { gap: 4px; }
+  .libro { width: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENTRADA -->
+
+<section id="entrada">
+  <div class="puerta">
+    <div class="decoracion">✦ ❄ ✦</div>
+    <p>Una pequeña sorpresa te espera...</p>
+    <h1>Una pequeña Navidad</h1>
+    <h2 style="color:#d9b77f;font-weight:normal">
+      para Star ⭐
+    </h2>
+    <p>
+      Hay lugares que parecen guardar
+      historias incluso antes de abrir sus puertas.
+    </p>
+    <button class="boton" onclick="entrar()">
+      Entrar a la librería
+    </button>
+    <div class="decoracion">❄ ✦ ❄</div>
+  </div>
+</section>
+
+<!-- INTERIOR -->
+
+<main id="libreria">
+
+  <div class="encabezado">
+    <div class="decoracion">✦ ❄ ✦ ❄ ✦</div>
+    <h1>A.Z. Fell & Co.</h1>
+    <p>Libros antiguos, historias eternas y una Navidad especial</p>
+  </div>
+
+  <div class="escenario">
+
+    <div class="libros">
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div>
+    </div>
+
+    <div class="libros">
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+    </div>
+
+    <div class="personajes">
+
+      <div class="personaje aziraphale">
+        <div class="cabeza">
+          <div class="cabello"></div>
+          <div class="ojos"><span></span><span></span></div>
+          <div class="boca"></div>
+        </div>
+        <div class="cuerpo"></div>
+        <strong>Aziraphale</strong>
+        <small>El guardián de esta librería</small>
+      </div>
+
+      <div class="personaje crowley">
+        <div class="cabeza">
+          <div class="cabello"></div>
+          <div class="ojos"><span></span><span></span></div>
+          <div class="boca"></div>
+        </div>
+        <div class="cuerpo"></div>
+        <strong>Crowley</strong>
+        <small>Un visitante bastante especial</small>
+      </div>
+
+    </div>
+
+    <div class="libros">
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+      <div class="libro"></div><div class="libro"></div>
+    </div>
+
+  </div>
+
+  <section class="mesa">
+    <h2>Un libro para ti</h2>
+    <p>
+      Aziraphale ha dejado algo sobre la mesa.
+      Crowley insiste en que deberías echarle un vistazo.
+    </p>
+
+    <button class="libro-interactivo" onclick="abrirLibro()">
+      ✦ Abrir el libro ✦
+    </button>
+  </section>
+
+  <section id="dedicatoria">
+    <div style="font-size:25px;margin-bottom:15px">❄ ✦ ❄</div>
+    <h2>Para Star ⭐</h2>
+
+    <p>
+      Que esta Navidad esté llena de magia,
+      pequeños milagros y momentos que siempre
+      merezcan una sonrisa.
+      <br><br>
+      Que nunca te falten historias bonitas
+      por descubrir.
+      <br><br>
+      Feliz Navidad.
+    </p>
+
+    <div class="firma">
+      Con cariño, un pequeño detalle para ti.
+    </div>
+    <div style="font-size:25px;margin-top:20px">✦ ❄ ✦</div>
+  </section>
+
+  <div class="pie">
+    A LITTLE CHRISTMAS MIRACLE · 2026
+  </div>
+
+</main>
+
+<script>
+function entrar() {
+  document.getElementById("entrada").style.display = "none";
+  document.getElementById("libreria").style.display = "block";
+  window.scrollTo(0, 0);
+  crearEstrellas();
+}
+
+function abrirLibro() {
+  const carta = document.getElementById("dedicatoria");
+  carta.style.display = "block";
+
+  carta.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  crearEstrellas();
+}
+
+function crearEstrellas() {
+  for (let i = 0; i < 18; i++) {
+    const estrella = document.createElement("span");
+    estrella.className = "estrella";
+    estrella.textContent = Math.random() > .5 ? "✦" : "❄";
+
+    estrella.style.left = Math.random() * 100 + "vw";
+    estrella.style.top = (45 + Math.random() * 50) + "vh";
+    estrella.style.animationDelay = Math.random() * 2 + "s";
+
+    document.body.appendChild(estrella);
+
+    setTimeout(() => estrella.remove(), 6000);
+  }
+}
+</script>
+
+</body>
+</html>
