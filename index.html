@@ -1,569 +1,102 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Una pequeña Navidad para Star</title>
-
+<meta name="theme-color" content="#21130f">
+<title>Una pequeña Navidad para Star ⭐</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #171211;
-  color: #f4e6cf;
-  font-family: Georgia, serif;
-  overflow-x: hidden;
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-/* PANTALLA DE ENTRADA */
-
-#entrada {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 25px;
-  background:
-    radial-gradient(ellipse at center, #543b2b 0%, #251a18 48%, #100d0d 100%);
-}
-
-.puerta {
-  max-width: 440px;
-  width: 100%;
-  padding: 45px 25px;
-  border: 1px solid #a9814c;
-  background: rgba(25, 17, 15, .75);
-  box-shadow: 0 0 65px #a77b3633;
-}
-
-.puerta h1 {
-  color: #e9c88f;
-  font-size: clamp(30px, 7vw, 43px);
-  font-weight: normal;
-  margin: 18px 0;
-}
-
-.puerta p {
-  color: #d7c5ac;
-  line-height: 1.8;
-  margin-bottom: 30px;
-}
-
-.boton {
-  background: #a77b43;
-  border: 1px solid #e2c18d;
-  color: #fff5e4;
-  padding: 13px 25px;
-  font-size: 16px;
-  transition: .3s;
-}
-
-.boton:hover {
-  background: #c49a5d;
-  transform: translateY(-2px);
-}
-
-/* LIBRERÍA */
-
-#libreria {
-  display: none;
-  min-height: 100vh;
-  padding: 35px 18px 70px;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at top, #65432e 0%, transparent 60%),
-    linear-gradient(135deg, #251815, #120f10 75%);
-  position: relative;
-}
-
-.decoracion {
-  color: #d6b477;
-  letter-spacing: 9px;
-  font-size: 20px;
-  margin: 12px 0;
-}
-
-.encabezado {
-  padding: 20px 10px;
-}
-
-.encabezado h1 {
-  color: #e9c994;
-  font-weight: normal;
-  font-size: clamp(29px, 6vw, 48px);
-}
-
-.encabezado p {
-  margin-top: 12px;
-  color: #d8c5aa;
-  font-style: italic;
-}
-
-/* ESTANTERÍAS */
-
-.escenario {
-  max-width: 950px;
-  margin: 35px auto;
-  padding: 25px;
-  border: 9px solid #543421;
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      #352018 0px,
-      #352018 95px,
-      #a17446 96px,
-      #a17446 103px
-    );
-  box-shadow: 0 0 40px #0009;
-  position: relative;
-}
-
-.libros {
-  display: flex;
-  justify-content: center;
-  align-items: end;
-  gap: 7px;
-  height: 95px;
-  padding: 0 5px 7px;
-}
-
-.libro {
-  width: 24px;
-  height: 68px;
-  border-radius: 3px 3px 0 0;
-  background: #a34f3d;
-  border: 1px solid #d0a36d66;
-  box-shadow: inset 3px 0 #ffffff19;
-}
-
-.libro:nth-child(3n) {
-  height: 80px;
-  background: #53664c;
-}
-.libro:nth-child(3n+1) {
-  height: 59px;
-  background: #b18a51;
-}
-.libro:nth-child(4n) {
-  height: 73px;
-  background: #444b63;
-}
-.libro:nth-child(5n) {
-  background: #753d38;
-}
-
-/* PERSONAJES */
-
-.personajes {
-  display: flex;
-  justify-content: center;
-  align-items: end;
-  flex-wrap: wrap;
-  gap: 30px;
-  padding: 35px 5px 10px;
-}
-
-.personaje {
-  width: 180px;
-  min-height: 225px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: end;
-}
-
-.cabeza {
-  width: 75px;
-  height: 88px;
-  border-radius: 45% 45% 43% 43%;
-  position: relative;
-  background: #f0c9a6;
-  border: 2px solid #3c2923;
-  box-shadow: 0 0 20px #eac58c22;
-}
-
-.cabello {
-  position: absolute;
-  width: 85px;
-  height: 43px;
-  left: -7px;
-  top: -12px;
-  border-radius: 55% 55% 25% 25%;
-}
-
-.aziraphale .cabello {
-  background: #e6d1a2;
-  box-shadow:
-    -7px 7px 0 -1px #e6d1a2,
-    7px 6px 0 -1px #e6d1a2;
-}
-
-.crowley .cabello {
-  background: #b34b31;
-  transform: rotate(-9deg);
-  border-radius: 60% 20% 30% 20%;
-}
-
-.ojos {
-  position: absolute;
-  top: 40px;
-  left: 14px;
-  width: 43px;
-  display: flex;
-  justify-content: space-between;
-}
-
-.ojos span {
-  width: 7px;
-  height: 5px;
-  background: #34231e;
-  border-radius: 50%;
-}
-
-.crowley .ojos span {
-  background: #b72c20;
-  width: 9px;
-  height: 7px;
-}
-
-.boca {
-  position: absolute;
-  bottom: 17px;
-  left: 30px;
-  width: 14px;
-  height: 6px;
-  border-bottom: 2px solid #9c5148;
-  border-radius: 50%;
-}
-
-.cuerpo {
-  width: 115px;
-  height: 105px;
-  margin-top: -2px;
-  border-radius: 35px 35px 5px 5px;
-  position: relative;
-  box-shadow: 0 0 20px #0006;
-}
-
-.aziraphale .cuerpo {
-  background: linear-gradient(90deg, #b7a17b, #eee0bd, #b7a17b);
-}
-
-.crowley .cuerpo {
-  background: linear-gradient(90deg, #171516, #393033, #171516);
-}
-
-.cuerpo:after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  height: 100%;
-  border-left: 2px solid #ffffff33;
-}
-
-.personaje strong {
-  color: #e8c995;
-  font-weight: normal;
-  margin-top: 12px;
-  letter-spacing: 1px;
-}
-
-.personaje small {
-  color: #cbb89d;
-  margin-top: 5px;
-  font-style: italic;
-}
-
-/* MESA Y LIBRO */
-
-.mesa {
-  max-width: 570px;
-  margin: 30px auto;
-  padding: 25px;
-  background: linear-gradient(#754b31, #39251c);
-  border: 3px solid #a4774d;
-  box-shadow: 0 12px 25px #0008;
-}
-
-.mesa h2 {
-  color: #e8c995;
-  font-weight: normal;
-  margin-bottom: 12px;
-}
-
-.mesa p {
-  color: #d9c4a6;
-  line-height: 1.7;
-  margin-bottom: 20px;
-}
-
-.libro-interactivo {
-  width: 190px;
-  height: 125px;
-  margin: 15px auto;
-  background: #783d34;
-  border: 4px solid #c59b5d;
-  border-radius: 5px 12px 12px 5px;
-  box-shadow: 8px 9px 12px #0008;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #f4d9a6;
-  font-size: 17px;
-  transition: .5s;
-}
-
-.libro-interactivo:hover {
-  transform: rotate(-3deg) scale(1.05);
-}
-
-#dedicatoria {
-  display: none;
-  max-width: 530px;
-  margin: 30px auto;
-  padding: 30px 22px;
-  background: #f0dfbd;
-  color: #4b3023;
-  border: 5px double #b28a50;
-  box-shadow: 0 0 35px #eacb8433;
-  animation: aparecer 1s ease;
-}
-
-#dedicatoria h2 {
-  font-size: 29px;
-  color: #875536;
-  font-weight: normal;
-  margin-bottom: 20px;
-}
-
-#dedicatoria p {
-  line-height: 1.9;
-  font-size: 17px;
-}
-
-.firma {
-  margin-top: 23px;
-  font-style: italic;
-  color: #895b36;
-}
-
-.pie {
-  margin-top: 45px;
-  color: #b49a7b;
-  font-size: 13px;
-  letter-spacing: 2px;
-}
-
-@keyframes aparecer {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ESTRELLAS */
-
-.estrella {
-  position: fixed;
-  color: #e8c47c;
-  pointer-events: none;
-  z-index: 5;
-  animation: flotar 5s linear forwards;
-}
-
-@keyframes flotar {
-  from { transform: translateY(0) rotate(0); opacity: 0; }
-  20% { opacity: .8; }
-  to { transform: translateY(-110px) rotate(180deg); opacity: 0; }
-}
-
-@media(max-width:500px) {
-  .escenario { padding: 12px 5px; }
-  .personajes { gap: 5px; }
-  .personaje { width: 145px; }
-  .cuerpo { width: 95px; }
-  .libros { gap: 4px; }
-  .libro { width: 17px; }
-}
+:root{--gold:#e8c58b;--cream:#f7ead5;--wine:#541e20;--dark:#160e0d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,#42271d,#160e0d 70%);color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+button{font:inherit;cursor:pointer}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 14px 40px;gap:18px}
+.poster{width:min(1100px,100%);border:1px solid #b98b4d;box-shadow:0 18px 70px #000b,0 0 35px #c18a3c33;display:block;height:auto}
+.enter{border:1px solid #e6c58e;background:linear-gradient(#78352b,#421b1a);color:#ffedcf;padding:14px 30px;letter-spacing:.04em;box-shadow:0 5px 18px #0008;transition:.25s}
+.enter:hover{transform:translateY(-3px);filter:brightness(1.15)}
+.hint{color:#d7bd96;font-style:italic;text-align:center;margin:0}
+#inside{display:none;max-width:850px;margin:0 auto;padding:50px 20px 90px;text-align:center;animation:fade .9s ease}
+.kicker{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem}
+h1,h2{font-weight:normal;color:var(--gold)}h1{font-size:clamp(2rem,5vw,3.2rem);margin:.5em 0}h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+.intro{color:#e3d0b5;line-height:1.8;max-width:620px;margin:0 auto 28px}
+.book-wrap{perspective:1200px;margin:30px auto 18px;width:min(520px,100%)}
+.book{position:relative;min-height:285px;border:5px double #bd9257;border-radius:8px 16px 16px 8px;background:linear-gradient(100deg,#6d302b,#8c4938 48%,#e9d4ad 49%,#f5e7ca);box-shadow:12px 15px 28px #0009;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;transition:transform .8s}
+.page{padding:26px 16px;color:#553727;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.7}
+.cover{color:#f8dfb0;text-shadow:0 2px 5px #210b0b}
+.cover strong{font-size:1.55rem;font-weight:normal}
+.cover span{font-size:.85rem;margin-top:12px}
+.letter{background:linear-gradient(90deg,#e7d2a9,#f6e9cc);font-size:1rem}
+.letter .star{font-size:1.5rem;color:#a47739}
+.open-book{border:1px solid #e8c58b;background:#54201f;color:#ffebcb;padding:13px 24px;margin-top:10px;transition:.2s}
+.open-book:hover{background:#78352b;transform:translateY(-2px)}
+#message{display:none;max-width:590px;margin:30px auto 0;padding:30px 25px;background:#f1dfbd;color:#513425;border:5px double #b88b50;box-shadow:0 12px 35px #0008;line-height:1.9;animation:fade .8s ease}
+#message h2{color:#875536;margin-top:0}
+.signature{font-style:italic;color:#895b36;margin-top:20px}
+footer{padding:25px;text-align:center;color:#ad9270;font-size:.75rem;letter-spacing:.15em}
+.snow{position:fixed;top:-12px;color:#fff5df;pointer-events:none;z-index:10;animation:fall linear forwards;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.15}}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.hero{padding:12px 8px 28px}.book{min-height:320px}.page{padding:17px 10px;font-size:.9rem}.cover strong{font-size:1.2rem}#message{padding:24px 17px}}
 </style>
 </head>
-
 <body>
-
-<!-- ENTRADA -->
-
-<section id="entrada">
-  <div class="puerta">
-    <div class="decoracion">✦ ❄ ✦</div>
-    <p>Una pequeña sorpresa te espera...</p>
-    <h1>Una pequeña Navidad</h1>
-    <h2 style="color:#d9b77f;font-weight:normal">
-      para Star ⭐
-    </h2>
-    <p>
-      Hay lugares que parecen guardar
-      historias incluso antes de abrir sus puertas.
-    </p>
-    <button class="boton" onclick="entrar()">
-      Entrar a la librería
-    </button>
-    <div class="decoracion">❄ ✦ ❄</div>
-  </div>
+<section class="hero" id="welcome">
+  <img class="poster" src="libreria-navidad.png" alt="Crowley y Aziraphale en una librería decorada para Navidad, con una dedicatoria para Star">
+  <button class="enter" onclick="enterLibrary()">Entrar a la librería ✦</button>
+  <p class="hint">Una pequeña sorpresa te espera, Star.</p>
 </section>
 
-<!-- INTERIOR -->
-
-<main id="libreria">
-
-  <div class="encabezado">
-    <div class="decoracion">✦ ❄ ✦ ❄ ✦</div>
-    <h1>A.Z. Fell & Co.</h1>
-    <p>Libros antiguos, historias eternas y una Navidad especial</p>
+<main id="inside">
+  <p class="kicker">A.Z. Fell &amp; Co. · Noche de Navidad</p>
+  <h1>Bienvenida a la librería, Star</h1>
+  <p class="intro">Afuera cae la nieve, las luces siguen encendidas y, entre tantos libros antiguos, hay uno que Aziraphale ha reservado especialmente para ti. Crowley dice que no es para tanto… aunque se ha quedado a esperar.</p>
+  <div class="book-wrap">
+    <div class="book" aria-label="Un libro abierto con una dedicatoria">
+      <div class="page cover"><strong>Una pequeña Navidad</strong><span>Un recuerdo para Star ⭐</span></div>
+      <div class="page letter"><span class="star">✦</span><strong>Para Star</strong><span>Hay historias que merecen una página especial…</span></div>
+    </div>
   </div>
-
-  <div class="escenario">
-
-    <div class="libros">
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div>
-    </div>
-
-    <div class="libros">
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-    </div>
-
-    <div class="personajes">
-
-      <div class="personaje aziraphale">
-        <div class="cabeza">
-          <div class="cabello"></div>
-          <div class="ojos"><span></span><span></span></div>
-          <div class="boca"></div>
-        </div>
-        <div class="cuerpo"></div>
-        <strong>Aziraphale</strong>
-        <small>El guardián de esta librería</small>
-      </div>
-
-      <div class="personaje crowley">
-        <div class="cabeza">
-          <div class="cabello"></div>
-          <div class="ojos"><span></span><span></span></div>
-          <div class="boca"></div>
-        </div>
-        <div class="cuerpo"></div>
-        <strong>Crowley</strong>
-        <small>Un visitante bastante especial</small>
-      </div>
-
-    </div>
-
-    <div class="libros">
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-      <div class="libro"></div><div class="libro"></div>
-    </div>
-
-  </div>
-
-  <section class="mesa">
-    <h2>Un libro para ti</h2>
-    <p>
-      Aziraphale ha dejado algo sobre la mesa.
-      Crowley insiste en que deberías echarle un vistazo.
-    </p>
-
-    <button class="libro-interactivo" onclick="abrirLibro()">
-      ✦ Abrir el libro ✦
-    </button>
-  </section>
-
-  <section id="dedicatoria">
-    <div style="font-size:25px;margin-bottom:15px">❄ ✦ ❄</div>
+  <button class="open-book" id="openBook" onclick="openLetter()">Abrir el libro ✦</button>
+  <section id="message" aria-live="polite">
+    <div style="font-size:1.5rem">❄ ✦ ❄</div>
     <h2>Para Star ⭐</h2>
-
-    <p>
-      Que esta Navidad esté llena de magia,
-      pequeños milagros y momentos que siempre
-      merezcan una sonrisa.
-      <br><br>
-      Que nunca te falten historias bonitas
-      por descubrir.
-      <br><br>
-      Feliz Navidad.
-    </p>
-
-    <div class="firma">
-      Con cariño, un pequeño detalle para ti.
-    </div>
-    <div style="font-size:25px;margin-top:20px">✦ ❄ ✦</div>
+    <p>Que esta Navidad esté llena de magia, pequeños milagros y momentos que siempre merezcan una sonrisa.</p>
+    <p>Que nunca te falten historias bonitas por descubrir.</p>
+    <p><strong>Feliz Navidad.</strong></p>
+    <div class="signature">Con cariño, un pequeño detalle para ti.</div>
+    <div style="font-size:1.4rem;margin-top:18px">✦ ❄ ✦</div>
   </section>
-
-  <div class="pie">
-    A LITTLE CHRISTMAS MIRACLE · 2026
-  </div>
-
+  <footer>A LITTLE CHRISTMAS MIRACLE · 2026</footer>
 </main>
-
 <script>
-function entrar() {
-  document.getElementById("entrada").style.display = "none";
-  document.getElementById("libreria").style.display = "block";
-  window.scrollTo(0, 0);
-  crearEstrellas();
+function enterLibrary(){
+  document.getElementById('welcome').style.display='none';
+  document.getElementById('inside').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  snow(28);
 }
-
-function abrirLibro() {
-  const carta = document.getElementById("dedicatoria");
-  carta.style.display = "block";
-
-  carta.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-
-  crearEstrellas();
+function openLetter(){
+  const message=document.getElementById('message');
+  message.style.display='block';
+  document.getElementById('openBook').textContent='El libro está abierto ✦';
+  document.getElementById('openBook').disabled=true;
+  message.scrollIntoView({behavior:'smooth',block:'center'});
+  snow(35);
 }
-
-function crearEstrellas() {
-  for (let i = 0; i < 18; i++) {
-    const estrella = document.createElement("span");
-    estrella.className = "estrella";
-    estrella.textContent = Math.random() > .5 ? "✦" : "❄";
-
-    estrella.style.left = Math.random() * 100 + "vw";
-    estrella.style.top = (45 + Math.random() * 50) + "vh";
-    estrella.style.animationDelay = Math.random() * 2 + "s";
-
-    document.body.appendChild(estrella);
-
-    setTimeout(() => estrella.remove(), 6000);
+function snow(amount){
+  for(let i=0;i<amount;i++){
+    const flake=document.createElement('span');
+    flake.className='snow';flake.textContent=Math.random()>.45?'❄':'✦';
+    flake.style.left=Math.random()*100+'vw';
+    flake.style.fontSize=(9+Math.random()*13)+'px';
+    flake.style.opacity=.35+Math.random()*.6;
+    flake.style.animationDuration=(5+Math.random()*7)+'s';
+    flake.style.animationDelay=(Math.random()*2)+'s';
+    document.body.appendChild(flake);
+    setTimeout(()=>flake.remove(),15000);
   }
 }
 </script>
-
 </body>
 </html>
